@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Dark styling is quoted to a class that is never added. This stops the
+ * shadcn components' `dark:` utilities from activating under a dark OS
+ * preference, which would invert a palette that only has a light design.
+ */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-fraunces);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ivory: var(--brand-ivory);
+  --color-cream: var(--brand-cream);
+  --color-beige: var(--brand-beige);
+  --color-sage: var(--brand-sage);
+  --color-sage-soft: var(--brand-sage-soft);
+  --color-charcoal: var(--brand-charcoal);
+
+  --shadow-soft: 0 1px 2px oklch(0.25 0.02 70 / 0.06),
+    0 8px 24px oklch(0.25 0.02 70 / 0.05);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --brand-ivory: oklch(0.963 0.012 85);
+  --brand-cream: oklch(0.978 0.007 85);
+  --brand-beige: oklch(0.923 0.021 82);
+  --brand-sage: oklch(0.685 0.045 143);
+  --brand-sage-soft: oklch(0.93 0.018 143);
+  --brand-charcoal: oklch(0.275 0.006 80);
+
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-charcoal);
+  --card: var(--brand-cream);
+  --card-foreground: var(--brand-charcoal);
+  --popover: var(--brand-cream);
+  --popover-foreground: var(--brand-charcoal);
+  --primary: var(--brand-charcoal);
+  --primary-foreground: var(--brand-cream);
+  --secondary: var(--brand-beige);
+  --secondary-foreground: var(--brand-charcoal);
+  --muted: oklch(0.945 0.014 82);
+  --muted-foreground: oklch(0.52 0.014 75);
+  --accent: var(--brand-sage-soft);
+  --accent-foreground: oklch(0.34 0.04 145);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.885 0.015 80);
+  --input: oklch(0.885 0.015 80);
+  --ring: oklch(0.62 0.05 143);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
